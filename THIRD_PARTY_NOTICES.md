@@ -1,0 +1,145 @@
+# Third-Party Notices
+
+## External Dependencies
+
+- `ffmpeg`: LGPL-2.1-or-later (or GPL depending on build configuration)
+- `Gemma 3 model via Ollama`: Gemma model terms (Google)
+- `Ollama`: MIT
+- `Qwen3-ASR / Qwen3-ForcedAligner model weights`: Apache-2.0
+
+## Algorithm/Design References
+
+- `WhisperX`: BSD-2-Clause (https://github.com/m-bain/whisperX)
+
+## Python Package Dependencies
+
+- `accelerate`: Apache
+- `aiofiles`: Apache-2.0
+- `annotated-doc`: MIT
+- `annotated-types`: License :: OSI Approved :: MIT License
+- `antlr4-python3-runtime`: BSD-3-Clause
+- `anyio`: MIT
+- `audioop-lts`: PSF-2.0
+- `audioread`: MIT
+- `av`: BSD-3-Clause
+- `blinker`: MIT License
+- `brotli`: MIT
+- `certifi`: MPL-2.0
+- `cffi`: MIT
+- `charset-normalizer`: MIT
+- `click`: BSD-3-Clause
+- `cloudpickle`: BSD-3-Clause
+- `colorama`: BSD-3-Clause
+- `cuda-bindings`: LicenseRef-NVIDIA-SOFTWARE-LICENSE
+- `cuda-pathfinder`: Apache-2.0
+- `cython`: Apache-2.0
+- `decorator`: new BSD License
+- `demucs`: MIT License
+- `dora-search`: MIT
+- `dynet38`: Apache-2.0
+- `einops`: MIT
+- `exceptiongroup`: MIT
+- `fastapi`: MIT
+- `ffmpy`: MIT
+- `filelock`: Unlicense
+- `flask`: License :: OSI Approved :: BSD License
+- `fsspec`: BSD 3-Clause License
+- `gradio`: Apache-2.0
+- `gradio-client`: Apache-2.0
+- `groovy`: License :: OSI Approved :: MIT License
+- `h11`: MIT
+- `hf-xet`: Apache-2.0
+- `httpcore`: BSD-3-Clause
+- `httpx`: BSD-3-Clause
+- `huggingface-hub`: Apache
+- `idna`: License :: OSI Approved :: BSD License
+- `itsdangerous`: License :: OSI Approved :: BSD License
+- `jinja2`: License :: OSI Approved :: BSD License
+- `joblib`: BSD 3-Clause
+- `julius`: MIT License
+- `lameenc`: GNU LESSER GENERAL PUBLIC LICENSE
+- `lazy-loader`: BSD 3-Clause License
+- `librosa`: ISC
+- `llvmlite`: BSD
+- `markdown-it-py`: License :: OSI Approved :: MIT License
+- `markupsafe`: BSD-3-Clause
+- `mdurl`: License :: OSI Approved :: MIT License
+- `mpmath`: BSD
+- `msgpack`: Apache 2.0
+- `nagisa`: MIT License
+- `networkx`: License :: OSI Approved :: BSD License
+- `numba`: BSD
+- `numpy`: Copyright (c) 2005-2023, NumPy Developers.
+- `nvidia-cublas-cu12`: NVIDIA Proprietary Software
+- `nvidia-cuda-cupti-cu12`: NVIDIA Proprietary Software
+- `nvidia-cuda-nvrtc-cu12`: NVIDIA Proprietary Software
+- `nvidia-cuda-runtime-cu12`: NVIDIA Proprietary Software
+- `nvidia-cudnn-cu12`: NVIDIA Proprietary Software
+- `nvidia-cufft-cu12`: NVIDIA Proprietary Software
+- `nvidia-cufile-cu12`: NVIDIA Proprietary Software
+- `nvidia-curand-cu12`: NVIDIA Proprietary Software
+- `nvidia-cusolver-cu12`: NVIDIA Proprietary Software
+- `nvidia-cusparse-cu12`: NVIDIA Proprietary Software
+- `nvidia-cusparselt-cu12`: NVIDIA Proprietary Software
+- `nvidia-nccl-cu12`: BSD-3-Clause
+- `nvidia-nvjitlink-cu12`: NVIDIA Proprietary Software
+- `nvidia-nvshmem-cu12`: LicenseRef-NVIDIA-Proprietary
+- `nvidia-nvtx-cu12`: Apache 2.0
+- `omegaconf`: License :: OSI Approved :: BSD License
+- `openunmix`: MIT
+- `orjson`: Apache-2.0 OR MIT
+- `packaging`: License :: OSI Approved :: Apache Software License; License :: OSI Approved :: BSD License
+- `pandas`: BSD 3-Clause License
+- `pillow`: HPND
+- `platformdirs`: MIT
+- `pooch`: BSD-3-Clause
+- `psutil`: BSD
+- `pycparser`: BSD-3-Clause
+- `pydantic`: MIT
+- `pydantic-core`: MIT
+- `pydub`: MIT
+- `pygments`: BSD-2-Clause
+- `python-dateutil`: Dual License
+- `python-multipart`: Apache-2.0
+- `pytz`: MIT
+- `pyyaml`: MIT
+- `qwen-asr`: Apache-2.0
+- `qwen-omni-utils`: Apache-2.0
+- `regex`: Apache Software License
+- `requests`: Apache-2.0
+- `retrying`: Apache-2.0
+- `rich`: MIT
+- `safehttpx`: License :: OSI Approved :: MIT License
+- `safetensors`: License :: OSI Approved :: Apache Software License
+- `scikit-learn`: BSD-3-Clause
+- `scipy`: Copyright (c) 2001-2002 Enthought, Inc. 2003-2024, SciPy Developers.
+- `semantic-version`: BSD
+- `setuptools`: MIT
+- `shellingham`: ISC License
+- `six`: MIT
+- `soundfile`: BSD 3-Clause License
+- `sox`: BSD-3-Clause
+- `soxr`: License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)
+- `soynlp`: GPL-3.0-only
+- `standard-aifc`: PSF-2.0
+- `standard-chunk`: PSF-2.0
+- `standard-sunau`: PSF-2.0
+- `starlette`: BSD-3-Clause
+- `submitit`: License :: OSI Approved :: MIT License
+- `sympy`: BSD
+- `threadpoolctl`: BSD-3-Clause
+- `tokenizers`: Apache-2.0
+- `tomlkit`: MIT
+- `torch`: BSD-3-Clause
+- `torchaudio`: License :: OSI Approved :: BSD License
+- `tqdm`: MPL-2.0 AND MIT
+- `transformers`: Apache 2.0 License
+- `treetable`: Unlicense license
+- `triton`: License :: OSI Approved :: MIT License
+- `typer`: MIT
+- `typing-extensions`: PSF-2.0
+- `typing-inspection`: MIT
+- `tzdata`: Apache-2.0
+- `urllib3`: License :: OSI Approved :: MIT License
+- `uvicorn`: BSD-3-Clause
+- `werkzeug`: License :: OSI Approved :: BSD License

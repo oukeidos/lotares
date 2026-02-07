@@ -1,0 +1,2 @@
+https://pypi.org/project/qwen-omni-utils/0.0.8/
+https://github.com/QwenLM/Qwen2.5-Omni/blob/main/LICENSE

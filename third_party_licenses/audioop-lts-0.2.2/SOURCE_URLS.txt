@@ -1,0 +1,1 @@
+https://pypi.org/project/audioop-lts/0.2.2/

@@ -1,0 +1,2 @@
+https://pypi.org/project/gradio-client/2.0.3/
+https://github.com/gradio-app/gradio/blob/main/LICENSE

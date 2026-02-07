@@ -1,0 +1,2 @@
+https://pypi.org/project/Cython/3.2.4/
+https://github.com/cython/cython/blob/master/LICENSE.txt

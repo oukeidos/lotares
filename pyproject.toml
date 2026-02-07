@@ -1,0 +1,23 @@
+[project]
+name = "lotares"
+version = "0.1.0"
+description = "An SRT subtitle generation tool using Qwen3-ASR, Qwen3-ForcedAligner, and Gemma 3"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "torch",
+    "torchaudio",
+    "transformers",
+    "accelerate>=1.0.0",
+    "qwen-asr",
+    "huggingface-hub",
+    "requests",
+    "demucs",
+]
+
+[project.scripts]
+lotares = "lotares.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

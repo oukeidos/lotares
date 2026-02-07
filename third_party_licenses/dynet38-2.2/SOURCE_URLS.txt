@@ -1,0 +1,2 @@
+https://pypi.org/project/dynet38/2.2/
+https://github.com/clab/dynet/blob/master/LICENSE.txt

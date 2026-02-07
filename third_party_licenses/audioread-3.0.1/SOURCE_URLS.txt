@@ -1,0 +1,2 @@
+https://pypi.org/project/audioread/3.0.1/
+https://github.com/beetbox/audioread/blob/main/LICENSE
