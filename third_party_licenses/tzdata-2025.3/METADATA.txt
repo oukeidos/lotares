@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: tzdata
-Version: 2023.3
+Version: 2025.3
 Summary: Provider of IANA time zone data
 Home-page: https://github.com/python/tzdata
 Author: Python Software Foundation
@@ -11,13 +11,13 @@ Project-URL: Source, https://github.com/python/tzdata
 Project-URL: Documentation, https://tzdata.readthedocs.io
 Classifier: Development Status :: 4 - Beta
 Classifier: Intended Audience :: Developers
-Classifier: License :: OSI Approved :: Apache Software License
 Classifier: Programming Language :: Python :: 2
 Classifier: Programming Language :: Python :: 3
 Requires-Python: >=2
 Description-Content-Type: text/x-rst
 License-File: LICENSE
 License-File: licenses/LICENSE_APACHE
+Dynamic: license-file
 
 tzdata: Python package providing IANA time zone data
 ====================================================

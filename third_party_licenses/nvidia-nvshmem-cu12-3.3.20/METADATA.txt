@@ -1,16 +1,17 @@
 Metadata-Version: 2.4
 Name: nvidia-nvshmem-cu12
-Version: 3.4.5
+Version: 3.3.20
 Summary: NVSHMEM creates a global address space that provides efficient and scalable communication for NVIDIA GPU clusters.
 Home-page: https://developer.nvidia.com/cuda-zone
 Author: Nvidia CUDA Installer Team
 Author-email: compute_installer@nvidia.com
-License-Expression: LicenseRef-NVIDIA-Proprietary
+License: BSD-3-Clause
 Keywords: cuda,nvidia,runtime,machine learning,deep learning
 Classifier: Development Status :: 4 - Beta
 Classifier: Intended Audience :: Developers
 Classifier: Intended Audience :: Education
 Classifier: Intended Audience :: Science/Research
+Classifier: License :: Other/Proprietary License
 Classifier: Natural Language :: English
 Classifier: Programming Language :: Python :: 3
 Classifier: Programming Language :: Python :: 3.5
@@ -38,7 +39,6 @@ Dynamic: home-page
 Dynamic: keywords
 Dynamic: license
 Dynamic: license-file
-Dynamic: license-expression
 Dynamic: requires-python
 Dynamic: summary
 

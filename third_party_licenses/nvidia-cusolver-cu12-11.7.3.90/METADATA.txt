@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.2
 Name: nvidia-cusolver-cu12
-Version: 11.7.1.2
+Version: 11.7.3.90
 Summary: CUDA solver native runtime libraries
 Home-page: https://developer.nvidia.com/cuda-zone
 Author: Nvidia CUDA Installer Team
@@ -34,5 +34,15 @@ License-File: License.txt
 Requires-Dist: nvidia-cublas-cu12
 Requires-Dist: nvidia-nvjitlink-cu12
 Requires-Dist: nvidia-cusparse-cu12
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
 
 CUDA solver native runtime libraries

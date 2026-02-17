@@ -25,7 +25,7 @@ Classifier: Programming Language :: Python :: Implementation :: CPython
 Classifier: Programming Language :: Python :: Implementation :: PyPy
 License-File: LICENSE
 Provides-Extra: develop
-Requires-Dist: pytest >=4.6 ; extra == 'develop'
+Requires-Dist: pytest (>=4.6) ; extra == 'develop'
 Requires-Dist: pycodestyle ; extra == 'develop'
 Requires-Dist: pytest-cov ; extra == 'develop'
 Requires-Dist: codecov ; extra == 'develop'
@@ -33,9 +33,9 @@ Requires-Dist: wheel ; extra == 'develop'
 Provides-Extra: docs
 Requires-Dist: sphinx ; extra == 'docs'
 Provides-Extra: gmpy
-Requires-Dist: gmpy2 >=2.1.0a4 ; (platform_python_implementation != "PyPy") and extra == 'gmpy'
+Requires-Dist: gmpy2 (>=2.1.0a4) ; (platform_python_implementation != "PyPy") and extra == 'gmpy'
 Provides-Extra: tests
-Requires-Dist: pytest >=4.6 ; extra == 'tests'
+Requires-Dist: pytest (>=4.6) ; extra == 'tests'
 
 mpmath
 ======

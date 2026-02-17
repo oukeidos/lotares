@@ -12,6 +12,7 @@
   - run CUDA canary checks and fall back to CPU per stage when GPU runtime is unstable
 - Switch vocal separation execution from external `demucs` CLI process to in-process Demucs execution for runtime consistency
 - Suppress only known TorchCodec save-parameter compatibility warnings (`encoding`, `bits_per_sample`) during Demucs export
+- Documentation updates
 
 ## [0.1.0] - 2026-02-07
 - Initial release

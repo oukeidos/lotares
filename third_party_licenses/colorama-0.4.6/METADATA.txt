@@ -4,7 +4,6 @@ Version: 0.4.6
 Summary: Cross-platform colored terminal text.
 Project-URL: Homepage, https://github.com/tartley/colorama
 Author-email: Jonathan Hartley <tartley@tartley.com>
-License-Expression: BSD-3-Clause
 License-File: LICENSE.txt
 Keywords: ansi,color,colour,crossplatform,terminal,text,windows,xplatform
 Classifier: Development Status :: 5 - Production/Stable

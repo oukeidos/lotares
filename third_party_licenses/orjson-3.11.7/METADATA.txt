@@ -1,36 +1,35 @@
 Metadata-Version: 2.4
 Name: orjson
-Version: 3.10.18
+Version: 3.11.7
 Classifier: Development Status :: 5 - Production/Stable
 Classifier: Intended Audience :: Developers
 Classifier: License :: OSI Approved :: Apache Software License
 Classifier: License :: OSI Approved :: MIT License
+Classifier: License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)
 Classifier: Operating System :: MacOS
 Classifier: Operating System :: Microsoft :: Windows
 Classifier: Operating System :: POSIX :: Linux
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
 Classifier: Programming Language :: Python :: 3.13
 Classifier: Programming Language :: Python :: 3.14
+Classifier: Programming Language :: Python :: 3.15
 Classifier: Programming Language :: Python :: Implementation :: CPython
 Classifier: Programming Language :: Python
 Classifier: Programming Language :: Rust
 Classifier: Typing :: Typed
 License-File: LICENSE-APACHE
 License-File: LICENSE-MIT
+License-File: LICENSE-MPL-2.0
 Summary: Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy
-Keywords: fast,json,dataclass,dataclasses,datetime,rfc,8259,3339
-Author: ijl <ijl@mailbox.org>
-Author-email: ijl <ijl@mailbox.org>
-License: Apache-2.0 OR MIT
-Requires-Python: >=3.9
+License-Expression: MPL-2.0 AND (Apache-2.0 OR MIT)
+Requires-Python: >=3.10
 Description-Content-Type: text/markdown; charset=UTF-8; variant=GFM
-Project-URL: source, https://github.com/ijl/orjson
-Project-URL: documentation, https://github.com/ijl/orjson
 Project-URL: changelog, https://github.com/ijl/orjson/blob/master/CHANGELOG.md
+Project-URL: documentation, https://github.com/ijl/orjson
+Project-URL: source, https://github.com/ijl/orjson
 
 # orjson
 
@@ -55,11 +54,16 @@ RFC 8259 ("The JavaScript Object Notation (JSON) Data Interchange Format").
 Reading from and writing to files, line-delimited JSON files, and so on is
 not provided by the library.
 
-orjson supports CPython 3.9, 3.10, 3.11, 3.12, 3.13, and 3.14.
+orjson supports CPython 3.10, 3.11, 3.12, 3.13, 3.14, and 3.15.
 
 It distributes amd64/x86_64/x64, i686/x86, aarch64/arm64/armv8, arm7,
 ppc64le/POWER8, and s390x wheels for Linux, amd64 and aarch64 wheels
 for macOS, and amd64, i686, and aarch64 wheels for Windows.
+
+Wheels published to PyPI for amd64 run on x86-64-v1 (2003)
+or later, but will at runtime use AVX-512 if available for a
+significant performance benefit; aarch64 wheels run on ARMv8-A (2011) or
+later.
 
 orjson does not and will not support PyPy, embedded Python builds for
 Android/iOS, or PEP 554 subinterpreters.
@@ -69,11 +73,12 @@ orjson may support PEP 703 free-threading when it is stable.
 Releases follow semantic versioning and serializing a new object type
 without an opt-in flag is considered a breaking change.
 
-orjson is licensed under both the Apache 2.0 and MIT licenses. The
-repository and issue tracker is
-[github.com/ijl/orjson](https://github.com/ijl/orjson), and patches may be
-submitted there. There is a
-[CHANGELOG](https://github.com/ijl/orjson/blob/master/CHANGELOG.md)
+orjson contains source code licensed under the Mozilla Public License 2.0,
+Apache 2.0, and MIT licenses. The repository from which PyPI artifacts are
+published is [github.com/ijl/orjson](https://github.com/ijl/orjson) and an
+alternative repository is [codeberg.org/ijl/orjson](https://codeberg.org/ijl/orjson).
+There is no open issue tracker or pull requests due to signal-to-noise ratio.
+There is a [CHANGELOG](https://github.com/ijl/orjson/blob/master/CHANGELOG.md)
 available in the repository.
 
 1. [Usage](https://github.com/ijl/orjson?tab=readme-ov-file#usage)
@@ -287,9 +292,7 @@ b"[]\n"
 
 Pretty-print output with an indent of two spaces. This is equivalent to
 `indent=2` in the standard library. Pretty printing is slower and the output
-larger. orjson is the fastest compared library at pretty printing and has
-much less of a slowdown to pretty print than the standard library does. This
-option is compatible with all other options.
+larger. This option is compatible with all other options.
 
 ```python
 >>> import orjson
@@ -650,6 +653,9 @@ which the standard library allows, but is not valid JSON.
 It raises `JSONDecodeError` if a combination of array or object recurses
 1024 levels deep.
 
+It raises `JSONDecodeError` if unable to allocate a buffer large enough
+to parse the document.
+
 `JSONDecodeError` is a subclass of `json.JSONDecodeError` and `ValueError`.
 This is for compatibility with the standard library.
 
@@ -720,7 +726,7 @@ b'"2100-09-01T21:55:02"'
 ```
 
 `datetime.datetime` supports instances with a `tzinfo` that is `None`,
-`datetime.timezone.utc`, a timezone instance from the python3.9+ `zoneinfo`
+`datetime.timezone.utc`, a timezone instance from the standard library `zoneinfo`
 module, or a timezone instance from the third-party `pendulum`, `pytz`, or
 `dateutil`/`arrow` libraries.
 
@@ -975,8 +981,7 @@ repositories. It is tested to not crash against the
 It is tested to not leak memory. It is tested to not crash
 against and not accept invalid UTF-8. There are integration tests
 exercising the library's use in web servers (gunicorn using multiprocess/forked
-workers) and when
-multithreaded. It also uses some tests from the ultrajson library.
+workers) and when multithreaded.
 
 orjson is the most correct of the compared libraries. This graph shows how each
 library handles a combined 342 JSON fixtures from the
@@ -1071,17 +1076,6 @@ artifact on PyPI. The latency results can be reproduced using the `pybench` scri
 
 ## Questions
 
-### Why can't I install it from PyPI?
-
-Probably `pip` needs to be upgraded to version 20.3 or later to support
-the latest manylinux_x_y or universal2 wheel formats.
-
-### "Cargo, the Rust package manager, is not installed or is not on PATH."
-
-This happens when there are no binary wheels (like manylinux) for your
-platform on PyPI. You can install [Rust](https://www.rust-lang.org/) through
-`rustup` or a package manager and then it will compile.
-
 ### Will it deserialize to dataclasses, UUIDs, decimals, etc or support object_hook?
 
 No. This requires a schema specifying what types are expected and how to
@@ -1100,29 +1094,31 @@ No. [orjsonl](https://github.com/umarbutler/orjsonl) may be appropriate.
 
 No, it supports RFC 8259.
 
+### How do I depend on orjson in a Rust project?
+
+orjson is only shipped as a Python module. The project should depend on
+`orjson` in its own Python requirements and should obtain pointers to
+functions and objects using the normal `PyImport_*` APIs.
+
 ## Packaging
 
-To package orjson requires at least [Rust](https://www.rust-lang.org/) 1.82
-and the [maturin](https://github.com/PyO3/maturin) build tool. The recommended
-build command is:
+To package orjson requires at least [Rust](https://www.rust-lang.org/) 1.89,
+a C compiler, and the [maturin](https://github.com/PyO3/maturin) build tool.
+The recommended build command is:
 
 ```sh
 maturin build --release --strip
 ```
 
-It benefits from also having a C build environment to compile a faster
-deserialization backend. See this project's `manylinux_2_28` builds for an
-example using clang and LTO.
-
-The project's own CI tests against `nightly-2025-04-15` and stable 1.82. It
+The project's own CI tests against `nightly-2026-01-28` and stable 1.89. It
 is prudent to pin the nightly version because that channel can introduce
 breaking changes. There is a significant performance benefit to using
 nightly.
 
-orjson is tested for amd64, aarch64, and i686 on Linux and cross-compiles for
-arm7, ppc64le, and s390x. It is tested for either aarch64 or amd64 on macOS and
-cross-compiles for the other, depending on version. For Windows it is
-tested on amd64 and i686.
+orjson is tested on native hardware for amd64, aarch64, and i686 on Linux. It is
+cross-compiled and may be tested via emulation for arm7, ppc64le, and s390x. It
+is tested for aarch64 on macOS and cross-compiles for amd64. For
+Windows it is tested on amd64, i686, and aarch64.
 
 There are no runtime dependencies other than libc.
 
@@ -1138,6 +1134,7 @@ with `pytest -q test`.
 
 ## License
 
-orjson was written by ijl <<ijl@mailbox.org>>, copyright 2018 - 2025, available
-to you under either the Apache 2 license or MIT license at your choice.
+orjson was written by ijl <<ijl@mailbox.org>>, copyright 2018 - 2026, with
+some source files available under the Mozilla Public License 2.0 and some
+available under your choice of the Apache 2 license or MIT license.
 

@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.2
 Name: nvidia-cusparselt-cu12
-Version: 0.6.3
+Version: 0.7.1
 Summary: NVIDIA cuSPARSELt
 Home-page: https://developer.nvidia.com/cusparselt
 Author: NVIDIA Corporation
@@ -11,6 +11,15 @@ Classifier: Topic :: Scientific/Engineering
 Classifier: Environment :: GPU :: NVIDIA CUDA
 Classifier: Environment :: GPU :: NVIDIA CUDA :: 12
 Description-Content-Type: text/x-rst
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: summary
 
 ###################################################################################
 cuSPARSELt: A High-Performance CUDA Library for Sparse Matrix-Matrix Multiplication
@@ -98,7 +107,7 @@ Key Features
 Support
 ================================================================================
 
-* *Supported SM Architectures*: `SM 8.0`, `SM 8.6`, `SM 8.9`, `SM 9.0`
+* *Supported SM Architectures*: `SM 8.0`, `SM 8.6`, `SM 8.9`, `SM 9.0`, `SM 10.0`, `SM 12.0`
 * *Supported CPU architectures and operating systems*:
 
 +------------+--------------------+

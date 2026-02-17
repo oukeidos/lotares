@@ -1,11 +1,11 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: nvidia-cudnn-cu12
-Version: 9.5.1.17
+Version: 9.10.2.21
 Summary: cuDNN runtime libraries
 Home-page: https://developer.nvidia.com/cuda-zone
 Author: Nvidia CUDA Installer Team
 Author-email: compute_installer@nvidia.com
-License: NVIDIA Proprietary Software
+License: LicenseRef-NVIDIA-Proprietary
 Keywords: cuda,nvidia,runtime,machine learning,deep learning
 Classifier: Development Status :: 4 - Beta
 Classifier: Intended Audience :: Developers
@@ -32,5 +32,16 @@ Classifier: Operating System :: POSIX :: Linux
 Requires-Python: >=3
 License-File: License.txt
 Requires-Dist: nvidia-cublas-cu12
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: license-file
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
 
 cuDNN runtime libraries containing primitives for deep neural networks.

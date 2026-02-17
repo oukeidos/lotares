@@ -28,10 +28,8 @@ You prefetch models with `--setup`.
 
 - `uv` (recommended)
 - Python `>=3.10,<3.15`
-- `torchcodec` for VAD audio I/O with `torchaudio>=2.9` (installed by `uv sync`)
 - `ffmpeg` in `PATH`
 - `ollama` in `PATH` if LLM mode is enabled (default is enabled)
-- `demucs` Python package (installed by `uv sync`) when `--separate-vocals` is used
 
 ## Install
 
@@ -74,6 +72,9 @@ uv run lotares --setup --setup-llm none
 uv run lotares <input> [output]
 ```
 
+Recommended default: set `--lang` explicitly for your source audio language.
+Using `--lang auto` can occasionally produce unexpected language/translation-like transcripts.
+
 Examples:
 
 ```bash
@@ -83,7 +84,7 @@ uv run lotares input.mp4
 # Explicit output
 uv run lotares input.mp4 output.srt
 
-# Set transcription language
+# Recommended: set transcription language explicitly
 uv run lotares input.mp4 --lang English
 
 # Less aggressive splitting (longer subtitle segments)
@@ -106,7 +107,7 @@ Run mode (`uv run lotares <input> [output]`):
 - `--version`: print version and exit
 - `--model {0.6B,1.7B}`: ASR size (default: `1.7B`)
 - `--llm {none,4B,12B}`: LLM segmentation model (default: `12B`)
-- `--lang <code-or-name>`: transcription language (default: `auto`; use `auto` for language detection; explicit values: `zh/Chinese`, `en/English`, `yue/Cantonese`, `fr/French`, `de/German`, `it/Italian`, `ja/Japanese`, `ko/Korean`, `pt/Portuguese`, `ru/Russian`, `es/Spanish`; in `auto`, forced alignment failure falls back to ASR without timestamps)
+- `--lang <code-or-name>`: transcription language (default: `auto`; recommended: set an explicit language for stable results and to reduce unexpected translation-like output; explicit values: `zh/Chinese`, `en/English`, `yue/Cantonese`, `fr/French`, `de/German`, `it/Italian`, `ja/Japanese`, `ko/Korean`, `pt/Portuguese`, `ru/Russian`, `es/Spanish`; in `auto`, forced alignment failure falls back to ASR without timestamps)
 - `--prompt {short,medium,long,full}`: LLM split policy (default: `medium`; `short` aggressive, `medium` balanced, `long` less split, `full` sentence-end only)
 - `--ollama-url <url>`: Ollama endpoint (default: `http://localhost:11434`)
 - `--allow-insecure-ollama-url`: allow non-loopback `http://` Ollama endpoints
@@ -184,6 +185,8 @@ See `DISCLAIMER.md` for full risk and responsibility notes.
   - ensure Ollama is installed/running and model is prepared in setup
 - `ffmpeg` not found:
   - install `ffmpeg` and ensure it is in `PATH`
+- Transcript appears in an unexpected language or looks translated:
+  - rerun with explicit language (for example, `--lang English` / `--lang Korean`) instead of `--lang auto`
 - `--separate-vocals` fails before run starts:
   - run `uv sync` to ensure the Demucs Python package is installed
 - GPU stage instability:

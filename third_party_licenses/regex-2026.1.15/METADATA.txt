@@ -1,28 +1,27 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: regex
-Version: 2024.9.11
+Version: 2026.1.15
 Summary: Alternative regular expression module, to replace re.
-Home-page: https://github.com/mrabarnett/mrab-regex
-Author: Matthew Barnett
-Author-email: regex@mrabarnett.plus.com
-License: Apache Software License
+Author-email: Matthew Barnett <regex@mrabarnett.plus.com>
+License-Expression: Apache-2.0 AND CNRI-Python
+Project-URL: Homepage, https://github.com/mrabarnett/mrab-regex
 Classifier: Development Status :: 5 - Production/Stable
 Classifier: Intended Audience :: Developers
-Classifier: License :: OSI Approved :: Apache Software License
 Classifier: Operating System :: OS Independent
-Classifier: Programming Language :: Python :: 3.8
 Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
 Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
 Classifier: Topic :: Scientific/Engineering :: Information Analysis
 Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: Text Processing
 Classifier: Topic :: Text Processing :: General
-Requires-Python: >=3.8
+Requires-Python: >=3.9
 Description-Content-Type: text/x-rst
 License-File: LICENSE.txt
+Dynamic: license-file
 
 Introduction
 ------------
@@ -47,7 +46,7 @@ The regex module releases the GIL during matching on instances of the built-in (
 Unicode
 -------
 
-This module supports Unicode 16.0.0. Full Unicode case-folding is supported.
+This module supports Unicode 17.0.0. Full Unicode case-folding is supported.
 
 Flags
 -----

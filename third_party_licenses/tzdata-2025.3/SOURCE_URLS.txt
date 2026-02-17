@@ -1,0 +1,4 @@
+https://pypi.org/project/tzdata/2025.3/
+https://files.pythonhosted.org/packages/c7/b0/003792df09decd6849a5e39c28b513c06e84436a54440380862b5aeff25d/tzdata-2025.3-py2.py3-none-any.whl.metadata
+https://github.com/python/tzdata/blob/2025.3/LICENSE
+https://raw.githubusercontent.com/python/tzdata/2025.3/LICENSE

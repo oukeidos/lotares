@@ -1,2 +1,0 @@
-https://pypi.org/project/cuda-bindings/12.9.4/
-https://github.com/NVIDIA/cuda-python/blob/main/LICENSE

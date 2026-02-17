@@ -1,9 +1,10 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: networkx
-Version: 3.3
+Version: 3.6.1
 Summary: Python package for creating and manipulating graphs and networks
 Author-email: Aric Hagberg <hagberg@lanl.gov>
 Maintainer-email: NetworkX Developers <networkx-discuss@googlegroups.com>
+License-Expression: BSD-3-Clause
 Project-URL: Homepage, https://networkx.org/
 Project-URL: Bug Tracker, https://github.com/networkx/networkx/issues
 Project-URL: Documentation, https://networkx.org/documentation/stable/
@@ -16,61 +17,97 @@ Platform: Unix
 Classifier: Development Status :: 5 - Production/Stable
 Classifier: Intended Audience :: Developers
 Classifier: Intended Audience :: Science/Research
-Classifier: License :: OSI Approved :: BSD License
 Classifier: Operating System :: OS Independent
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
 Classifier: Programming Language :: Python :: 3 :: Only
 Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: Scientific/Engineering :: Bio-Informatics
 Classifier: Topic :: Scientific/Engineering :: Information Analysis
 Classifier: Topic :: Scientific/Engineering :: Mathematics
 Classifier: Topic :: Scientific/Engineering :: Physics
-Requires-Python: >=3.10
+Requires-Python: !=3.14.1,>=3.11
 Description-Content-Type: text/x-rst
 License-File: LICENSE.txt
+Provides-Extra: benchmarking
+Requires-Dist: asv; extra == "benchmarking"
+Requires-Dist: virtualenv; extra == "benchmarking"
 Provides-Extra: default
-Requires-Dist: numpy >=1.23 ; extra == 'default'
-Requires-Dist: scipy !=1.11.0,!=1.11.1,>=1.9 ; extra == 'default'
-Requires-Dist: matplotlib >=3.6 ; extra == 'default'
-Requires-Dist: pandas >=1.4 ; extra == 'default'
+Requires-Dist: numpy>=1.25; extra == "default"
+Requires-Dist: scipy>=1.11.2; extra == "default"
+Requires-Dist: matplotlib>=3.8; extra == "default"
+Requires-Dist: pandas>=2.0; extra == "default"
 Provides-Extra: developer
-Requires-Dist: changelist ==0.5 ; extra == 'developer'
-Requires-Dist: pre-commit >=3.2 ; extra == 'developer'
-Requires-Dist: mypy >=1.1 ; extra == 'developer'
-Requires-Dist: rtoml ; extra == 'developer'
+Requires-Dist: pre-commit>=4.1; extra == "developer"
+Requires-Dist: mypy>=1.15; extra == "developer"
 Provides-Extra: doc
-Requires-Dist: sphinx >=7 ; extra == 'doc'
-Requires-Dist: pydata-sphinx-theme >=0.14 ; extra == 'doc'
-Requires-Dist: sphinx-gallery >=0.14 ; extra == 'doc'
-Requires-Dist: numpydoc >=1.7 ; extra == 'doc'
-Requires-Dist: pillow >=9.4 ; extra == 'doc'
-Requires-Dist: texext >=0.6.7 ; extra == 'doc'
-Requires-Dist: myst-nb >=1.0 ; extra == 'doc'
+Requires-Dist: sphinx>=8.0; extra == "doc"
+Requires-Dist: pydata-sphinx-theme>=0.16; extra == "doc"
+Requires-Dist: sphinx-gallery>=0.18; extra == "doc"
+Requires-Dist: numpydoc>=1.8.0; extra == "doc"
+Requires-Dist: pillow>=10; extra == "doc"
+Requires-Dist: texext>=0.6.7; extra == "doc"
+Requires-Dist: myst-nb>=1.1; extra == "doc"
+Requires-Dist: intersphinx-registry; extra == "doc"
+Provides-Extra: example
+Requires-Dist: osmnx>=2.0.0; extra == "example"
+Requires-Dist: momepy>=0.7.2; extra == "example"
+Requires-Dist: contextily>=1.6; extra == "example"
+Requires-Dist: seaborn>=0.13; extra == "example"
+Requires-Dist: cairocffi>=1.7; extra == "example"
+Requires-Dist: igraph>=0.11; extra == "example"
+Requires-Dist: scikit-learn>=1.5; extra == "example"
+Requires-Dist: iplotx>=0.9.0; extra == "example"
 Provides-Extra: extra
-Requires-Dist: lxml >=4.6 ; extra == 'extra'
-Requires-Dist: pygraphviz >=1.12 ; extra == 'extra'
-Requires-Dist: pydot >=2.0 ; extra == 'extra'
-Requires-Dist: sympy >=1.10 ; extra == 'extra'
+Requires-Dist: lxml>=4.6; extra == "extra"
+Requires-Dist: pygraphviz>=1.14; extra == "extra"
+Requires-Dist: pydot>=3.0.1; extra == "extra"
+Requires-Dist: sympy>=1.10; extra == "extra"
+Provides-Extra: release
+Requires-Dist: build>=0.10; extra == "release"
+Requires-Dist: twine>=4.0; extra == "release"
+Requires-Dist: wheel>=0.40; extra == "release"
+Requires-Dist: changelist==0.5; extra == "release"
 Provides-Extra: test
-Requires-Dist: pytest >=7.2 ; extra == 'test'
-Requires-Dist: pytest-cov >=4.0 ; extra == 'test'
+Requires-Dist: pytest>=7.2; extra == "test"
+Requires-Dist: pytest-cov>=4.0; extra == "test"
+Requires-Dist: pytest-xdist>=3.0; extra == "test"
+Provides-Extra: test-extras
+Requires-Dist: pytest-mpl; extra == "test-extras"
+Requires-Dist: pytest-randomly; extra == "test-extras"
+Dynamic: license-file
 
 NetworkX
 ========
 
 
-.. image:: https://github.com/networkx/networkx/workflows/test/badge.svg?branch=main
-  :target: https://github.com/networkx/networkx/actions?query=workflow%3A%22test%22
+.. image::
+    https://github.com/networkx/networkx/actions/workflows/test.yml/badge.svg?branch=main
+    :target: https://github.com/networkx/networkx/actions/workflows/test.yml
 
-.. image:: https://codecov.io/gh/networkx/networkx/branch/main/graph/badge.svg
-   :target: https://app.codecov.io/gh/networkx/networkx/branch/main
-   
-.. image:: https://img.shields.io/github/labels/networkx/networkx/Good%20First%20Issue?color=green&label=Contribute%20&style=flat-square
-   :target: https://github.com/networkx/networkx/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+First+Issue%22
-   
+.. image::
+    https://img.shields.io/pypi/v/networkx.svg?
+    :target: https://pypi.python.org/pypi/networkx
+
+.. image::
+    https://img.shields.io/pypi/l/networkx.svg?
+    :target: https://github.com/networkx/networkx/blob/main/LICENSE.txt
+
+.. image::
+    https://img.shields.io/pypi/pyversions/networkx.svg?
+    :target: https://pypi.python.org/pypi/networkx
+
+.. image::
+    https://img.shields.io/github/labels/networkx/networkx/good%20first%20issue?color=green&label=contribute
+    :target: https://github.com/networkx/networkx/contribute
+
+.. image::
+    https://insights.linuxfoundation.org/api/badge/health-score?project=networkx
+    :target: https://insights.linuxfoundation.org/project/networkx
+
 
 NetworkX is a Python package for the creation, manipulation,
 and study of the structure, dynamics, and functions
@@ -83,6 +120,8 @@ of complex networks.
 - **Report a security vulnerability:** https://tidelift.com/security
 - **Tutorial:** https://networkx.org/documentation/latest/tutorial.html
 - **GitHub Discussions:** https://github.com/networkx/networkx/discussions
+- **Discord (Scientific Python) invite link:** https://discord.com/invite/vur45CbwMz
+- **NetworkX meetings calendar (open to all):** https://scientific-python.org/calendars/networkx.ics
 
 Simple example
 --------------
@@ -103,15 +142,20 @@ Find the shortest path between two nodes in an undirected graph:
 Install
 -------
 
-Install the latest version of NetworkX::
+Install the latest released version of NetworkX:
+
+.. code:: shell
 
     $ pip install networkx
 
-Install with all optional dependencies::
+Install with all optional dependencies:
 
-    $ pip install networkx[all]
+.. code:: shell
 
-For additional details, please see `INSTALL.rst`.
+    $ pip install networkx[default]
+
+For additional details,
+please see the `installation guide <https://networkx.org/documentation/stable/install.html>`_.
 
 Bugs
 ----
@@ -120,14 +164,14 @@ Please report any bugs that you find `here <https://github.com/networkx/networkx
 Or, even better, fork the repository on `GitHub <https://github.com/networkx/networkx>`_
 and create a pull request (PR). We welcome all changes, big or small, and we
 will help you make the PR if you are new to `git` (just ask on the issue and/or
-see `CONTRIBUTING.rst`).
+see the `contributor guide <https://networkx.org/documentation/latest/developer/contribute.html>`_).
 
 License
 -------
 
-Released under the 3-Clause BSD license (see `LICENSE.txt`)::
+Released under the `3-clause BSD license <https://github.com/networkx/networkx/blob/main/LICENSE.txt>`_::
 
-   Copyright (C) 2004-2024 NetworkX Developers
-   Aric Hagberg <hagberg@lanl.gov>
-   Dan Schult <dschult@colgate.edu>
-   Pieter Swart <swart@lanl.gov>
+    Copyright (c) 2004-2025, NetworkX Developers
+    Aric Hagberg <hagberg@lanl.gov>
+    Dan Schult <dschult@colgate.edu>
+    Pieter Swart <swart@lanl.gov>

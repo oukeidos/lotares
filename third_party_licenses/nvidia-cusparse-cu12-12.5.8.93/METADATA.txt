@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.2
 Name: nvidia-cusparse-cu12
-Version: 12.5.4.2
+Version: 12.5.8.93
 Summary: CUSPARSE native runtime libraries
 Home-page: https://developer.nvidia.com/cuda-zone
 Author: Nvidia CUDA Installer Team
@@ -32,5 +32,15 @@ Classifier: Operating System :: POSIX :: Linux
 Requires-Python: >=3
 License-File: License.txt
 Requires-Dist: nvidia-nvjitlink-cu12
+Dynamic: author
+Dynamic: author-email
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: license
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
 
 CUSPARSE native runtime libraries

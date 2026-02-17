@@ -1,6 +1,6 @@
-Metadata-Version: 2.1
+Metadata-Version: 2.4
 Name: numba
-Version: 0.60.0
+Version: 0.63.1
 Summary: compiling Python code using LLVM
 Home-page: https://numba.pydata.org
 License: BSD
@@ -10,16 +10,25 @@ Classifier: License :: OSI Approved :: BSD License
 Classifier: Operating System :: OS Independent
 Classifier: Programming Language :: Python
 Classifier: Programming Language :: Python :: 3
-Classifier: Programming Language :: Python :: 3.9
 Classifier: Programming Language :: Python :: 3.10
 Classifier: Programming Language :: Python :: 3.11
 Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
 Classifier: Topic :: Software Development :: Compilers
-Requires-Python: >=3.9
+Requires-Python: >=3.10
 License-File: LICENSE
 License-File: LICENSES.third-party
-Requires-Dist: llvmlite <0.44,>=0.43.0dev0
-Requires-Dist: numpy <2.1,>=1.22
+Requires-Dist: llvmlite<0.47,>=0.46.0dev0
+Requires-Dist: numpy<2.4,>=1.22
+Dynamic: classifier
+Dynamic: description
+Dynamic: home-page
+Dynamic: license
+Dynamic: license-file
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
 
 *****
 Numba
