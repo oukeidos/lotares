@@ -1,5 +1,15 @@
 import torch
 import logging
+import warnings
+
+# nagisa (transitive dependency of qwen_asr) emits a known Python 3.12 invalid
+# escape SyntaxWarning at import time; suppress only that specific warning.
+warnings.filterwarnings(
+    "ignore",
+    category=SyntaxWarning,
+    module=r"nagisa\.tagger",
+)
+
 from qwen_asr import Qwen3ASRModel
 from transformers import logging as transformers_logging
 from .model_config import (
