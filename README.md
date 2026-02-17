@@ -26,15 +26,17 @@ You prefetch models with `--setup`.
 
 ## Requirements
 
+- `uv` (recommended)
 - Python `>=3.10,<3.15`
+- `torchcodec` for VAD audio I/O with `torchaudio>=2.9` (installed by `uv sync`)
 - `ffmpeg` in `PATH`
 - `ollama` in `PATH` if LLM mode is enabled (default is enabled)
-- `demucs` in `PATH` only when `--separate-vocals` is used
+- `demucs` Python package (installed by `uv sync`) when `--separate-vocals` is used
 
 ## Install
 
 ```bash
-pip install -e .
+uv sync
 ```
 
 ## First-time setup (model prefetch)
@@ -42,7 +44,7 @@ pip install -e .
 Default setup (recommended):
 
 ```bash
-lotares --setup
+uv run lotares --setup
 ```
 
 This prepares:
@@ -57,47 +59,47 @@ Other setup examples:
 
 ```bash
 # Select per family
-lotares --setup --setup-asr 0.6B,1.7B --setup-llm 4B
+uv run lotares --setup --setup-asr 0.6B,1.7B --setup-llm 4B
 
 # Prepare all supported models
-lotares --setup --all-models
+uv run lotares --setup --all-models
 
 # No LLM prefetch
-lotares --setup --setup-llm none
+uv run lotares --setup --setup-llm none
 ```
 
 ## Basic usage
 
 ```bash
-lotares <input> [output]
+uv run lotares <input> [output]
 ```
 
 Examples:
 
 ```bash
 # Output defaults to input base name (.srt)
-lotares input.mp4
+uv run lotares input.mp4
 
 # Explicit output
-lotares input.mp4 output.srt
+uv run lotares input.mp4 output.srt
 
 # Set transcription language
-lotares input.mp4 --lang English
+uv run lotares input.mp4 --lang English
 
 # Less aggressive splitting (longer subtitle segments)
 # - short: shortest clause-level splits (most aggressive)
 # - medium: balanced thought-group splits
 # - long: fewer, longer comma-group splits
 # - full: sentence-end-only splits (least aggressive)
-lotares input.mp4 --prompt long
+uv run lotares input.mp4 --prompt long
 
 # Use speech-merge VAD chunking mode
-lotares input.mp4 --vad-chunking-mode speech_merge
+uv run lotares input.mp4 --vad-chunking-mode speech_merge
 ```
 
 ## Full option reference
 
-Run mode (`lotares <input> [output]`):
+Run mode (`uv run lotares <input> [output]`):
 
 - `<input>`: input video/audio file path (required)
 - `[output]`: output `.srt` path (optional, default: `input_base.srt`)
@@ -132,7 +134,7 @@ Run mode (`lotares <input> [output]`):
 - `--llm-device {auto,cpu,gpu}`: LLM device hint override (default: inherit `--device-default`)
 - `-y, --yes`: overwrite existing output files without confirmation
 
-Setup mode (`lotares --setup ...`):
+Setup mode (`uv run lotares --setup ...`):
 
 - `--setup`: run model setup mode
 - `--setup-asr <list>`: ASR models to prefetch (`1.7B`, `0.6B`, comma list, or `all`; default: `1.7B`)
@@ -144,7 +146,7 @@ Setup mode (`lotares --setup ...`):
 Show full help:
 
 ```bash
-lotares --help
+uv run lotares --help
 ```
 
 ## Security and reliability defaults
@@ -175,18 +177,24 @@ See `DISCLAIMER.md` for full risk and responsibility notes.
 ## Troubleshooting
 
 - Missing ASR cache in run mode:
-  - run `lotares --setup` first
+  - run `uv run lotares --setup` first
+- VAD reports `torchaudio ... requires torchcodec`:
+  - run `uv sync` and ensure `torchcodec` is installed in the same environment
 - `ollama` errors:
   - ensure Ollama is installed/running and model is prepared in setup
-- `ffmpeg`/`demucs` not found:
-  - install binaries and ensure they are in `PATH`
+- `ffmpeg` not found:
+  - install `ffmpeg` and ensure it is in `PATH`
+- `--separate-vocals` fails before run starts:
+  - run `uv sync` to ensure the Demucs Python package is installed
+- GPU stage instability:
+  - VAD/Demucs stages automatically retry/fallback to CPU when GPU runtime canary fails
 
 ## Development
 
 Run tests:
 
 ```bash
-python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 ```
 
 ## Inspiration / Acknowledgements

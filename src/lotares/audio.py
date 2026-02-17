@@ -4,6 +4,7 @@ import subprocess
 import shutil
 import re
 import logging
+import warnings
 from .validators import require_float_gt, require_int_ge, require_optional_int_ge
 
 logger = logging.getLogger(__name__)
@@ -63,6 +64,49 @@ def get_duration(input_path):
         )
         return None
 
+
+def _find_demucs_vocals_path(output_root):
+    for root, _, files in os.walk(output_root):
+        if "vocals.wav" in files:
+            return os.path.join(root, "vocals.wav")
+    return None
+
+
+def _run_demucs_inprocess(input_path, model_name, output_root, device):
+    from demucs import separate as demucs_separate
+
+    demucs_device = "cuda" if device == "gpu" else "cpu"
+    opts = [
+        "-n",
+        model_name,
+        "--two-stems=vocals",
+        input_path,
+        "-o",
+        output_root,
+        "-d",
+        demucs_device,
+    ]
+    try:
+        # torchaudio>=2.9 routes save() through TorchCodec and emits these
+        # compatibility warnings for Demucs' save options. Suppress only them.
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "ignore",
+                message=r"The 'encoding' parameter is not fully supported by TorchCodec AudioEncoder\.",
+                category=UserWarning,
+                module=r"torchaudio(\..*)?",
+            )
+            warnings.filterwarnings(
+                "ignore",
+                message=r"The 'bits_per_sample' parameter is not directly supported by TorchCodec AudioEncoder\.",
+                category=UserWarning,
+                module=r"torchaudio(\..*)?",
+            )
+            demucs_separate.main(opts)
+    except SystemExit as e:
+        raise RuntimeError(f"demucs exited with code {e.code}") from e
+
+
 def run_separate_vocals(input_path, model_name="htdemucs", output_path=None, temp_manager=None, device="cpu"):
     """
     Uses Demucs to separate vocals and returns the path to the vocals-only file.
@@ -72,27 +116,40 @@ def run_separate_vocals(input_path, model_name="htdemucs", output_path=None, tem
         temp_out = temp_manager.new_dir(prefix="demucs_")
     else:
         temp_out = tempfile.mkdtemp(prefix="qwen_demucs_")
-    
+
+    def _separate_once(active_device):
+        _run_demucs_inprocess(
+            input_path=input_path,
+            model_name=model_name,
+            output_root=temp_out,
+            device=active_device,
+        )
+        vocals_path = _find_demucs_vocals_path(temp_out)
+        if not vocals_path:
+            raise RuntimeError("demucs completed without producing vocals.wav")
+        final_vocal_path = output_path or (input_path + ".vocals.wav")
+        shutil.move(vocals_path, final_vocal_path)
+        return final_vocal_path
+
     try:
-        # demucs -n <model_name> <input> -o <out> --two-stems=vocals
-        cmd = ["demucs", "-n", model_name, "--two-stems=vocals", input_path, "-o", temp_out]
-        demucs_device = "cuda" if device == "gpu" else "cpu"
-        cmd += ["-d", demucs_device]
-        
-        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
-        # Search for vocals.wav in temp_out
-        for root, _, files in os.walk(temp_out):
-            if "vocals.wav" in files:
-                target_path = os.path.join(root, "vocals.wav")
-                final_vocal_path = output_path or (input_path + ".vocals.wav")
-                shutil.move(target_path, final_vocal_path)
-                return final_vocal_path
+        return _separate_once(device)
     except Exception as e:
-        logger.warning(f"[AUDIO] Vocal separation failed ({e}); using original audio")
+        if device == "gpu":
+            logger.warning(
+                f"[AUDIO] Vocal separation failed on GPU ({e}); retrying on CPU"
+            )
+            try:
+                return _separate_once("cpu")
+            except Exception as cpu_error:
+                logger.warning(
+                    f"[AUDIO] Vocal separation failed on CPU ({cpu_error}); "
+                    "using original audio"
+                )
+        else:
+            logger.warning(f"[AUDIO] Vocal separation failed ({e}); using original audio")
     finally:
         shutil.rmtree(temp_out, ignore_errors=True)
-    
+
     return input_path
 
 def apply_eq_filter(input_path, hpf_freq=None, output_path=None):
@@ -261,25 +318,47 @@ def split_audio_into_chunks(
         return [(0.0, input_path)]
     
     chunk_boundaries = None
-    
+
     if use_vad:
+        _run_vad = None
         try:
             from .vad import find_chunk_boundaries_with_vad, release_vad_model
-            chunk_boundaries = find_chunk_boundaries_with_vad(
-                input_path, 
-                target_chunk_duration=chunk_duration,
-                min_chunk_duration=min_chunk_duration,
-                vad_onset=vad_threshold,
-                speech_pad_ms=speech_pad_ms,
-                chunking_mode=vad_chunking_mode,
-                vad_search_window=vad_search_window,
-                device=vad_device,
-                allow_online=allow_online,
-            )
-            release_vad_model(vad_device)  # Free memory after VAD
+
+            def _run_vad(active_device):
+                try:
+                    return find_chunk_boundaries_with_vad(
+                        input_path,
+                        target_chunk_duration=chunk_duration,
+                        min_chunk_duration=min_chunk_duration,
+                        vad_onset=vad_threshold,
+                        speech_pad_ms=speech_pad_ms,
+                        chunking_mode=vad_chunking_mode,
+                        vad_search_window=vad_search_window,
+                        device=active_device,
+                        allow_online=allow_online,
+                    )
+                finally:
+                    release_vad_model(active_device)
+
+            chunk_boundaries = _run_vad(vad_device)
         except Exception as e:
-            logger.warning(f"[AUDIO] VAD chunking failed ({e}); using fixed chunking")
-            chunk_boundaries = None
+            if vad_device == "gpu" and _run_vad is not None:
+                logger.warning(
+                    f"[AUDIO] VAD chunking failed on GPU ({e}); retrying on CPU"
+                )
+                try:
+                    chunk_boundaries = _run_vad("cpu")
+                except Exception as cpu_error:
+                    logger.warning(
+                        f"[AUDIO] VAD chunking failed on CPU ({cpu_error}); "
+                        "using fixed chunking"
+                    )
+                    chunk_boundaries = None
+            else:
+                logger.warning(
+                    f"[AUDIO] VAD chunking failed ({e}); using fixed chunking"
+                )
+                chunk_boundaries = None
     
     # Fall back to fixed chunking if VAD not used or failed
     if chunk_boundaries is None:

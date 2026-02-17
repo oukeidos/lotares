@@ -47,7 +47,8 @@ class CliOllamaReadinessTests(unittest.TestCase):
     def test_missing_demucs_raises_only_when_vocal_separation_enabled(self):
         config = SimpleNamespace(llm="none", separate_vocals=True)
         with patch("lotares.cli.shutil.which", side_effect=lambda name: "/usr/bin/ffmpeg" if name == "ffmpeg" else None), \
-             patch("lotares.cli.subprocess.run", return_value=SimpleNamespace(returncode=0, stderr="")):
+             patch("lotares.cli.subprocess.run", return_value=SimpleNamespace(returncode=0, stderr="")), \
+             patch("lotares.cli.importlib.import_module", side_effect=ModuleNotFoundError("demucs")):
             with self.assertRaises(RuntimeError):
                 cli._ensure_runtime_binaries_ready(config)
 

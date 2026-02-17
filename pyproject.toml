@@ -5,8 +5,9 @@ description = "An SRT subtitle generation tool using Qwen3-ASR, Qwen3-ForcedAlig
 readme = "README.md"
 requires-python = ">=3.10,<3.15"
 dependencies = [
-    "torch",
-    "torchaudio",
+    "torch>=2.9,<2.10",
+    "torchaudio>=2.9,<2.10",
+    "torchcodec>=0.9,<0.10",
     "transformers",
     "accelerate>=1.0.0",
     "qwen-asr",

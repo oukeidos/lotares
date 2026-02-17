@@ -33,6 +33,7 @@ from .output_manager import (
     write_asr_raw,
     write_srt,
 )
+from .runtime_preflight import check_torchaudio_audio_io_stack, run_cuda_canary
 from .temp_resources import TempResourceManager
 
 logger = logging.getLogger(__name__)
@@ -263,10 +264,49 @@ def _validate_local_gpu_requirements(config, devices, cuda_available):
         )
 
 
+def _resolve_stage_runtime_preferences(config, devices):
+    use_vad_runtime = config.use_vad
+    vad_device_runtime = devices.vad
+    demucs_device_runtime = devices.demucs
+
+    if config.separate_vocals and demucs_device_runtime == "gpu":
+        canary_ok, canary_error = run_cuda_canary()
+        if not canary_ok:
+            logger.warning(
+                "[PIPELINE] Demucs GPU canary failed "
+                f"({canary_error}); falling back to CPU for Demucs stage"
+            )
+            demucs_device_runtime = "cpu"
+
+    if config.use_vad:
+        vad_stack_ok, vad_stack_error = check_torchaudio_audio_io_stack()
+        if not vad_stack_ok:
+            logger.warning(
+                "[PIPELINE] VAD preflight failed "
+                f"({vad_stack_error}); disabling VAD and using fixed chunking"
+            )
+            use_vad_runtime = False
+        elif vad_device_runtime == "gpu":
+            canary_ok, canary_error = run_cuda_canary()
+            if not canary_ok:
+                logger.warning(
+                    "[PIPELINE] VAD GPU canary failed "
+                    f"({canary_error}); falling back to CPU for VAD stage"
+                )
+                vad_device_runtime = "cpu"
+
+    return use_vad_runtime, vad_device_runtime, demucs_device_runtime
+
+
 def run_pipeline(config):
     start_time = time.time()
     devices, cuda_available = _resolve_runtime_devices(config)
     _validate_local_gpu_requirements(config, devices, cuda_available)
+    (
+        use_vad_runtime,
+        vad_device_runtime,
+        demucs_device_runtime,
+    ) = _resolve_stage_runtime_preferences(config, devices)
     model_load_mode = "offline-only (cache required)"
     logger.info(f"[PIPELINE] Model load mode: {model_load_mode}")
     temp_manager = TempResourceManager()
@@ -282,13 +322,13 @@ def run_pipeline(config):
 
         if config.separate_vocals:
             sep_model = config.vocal_model or "htdemucs"
-            logger.info(f"[PIPELINE] Demucs device: {devices.demucs}")
+            logger.info(f"[PIPELINE] Demucs device: {demucs_device_runtime}")
             working_wav = run_separate_vocals(
                 working_wav,
                 model_name=sep_model,
                 output_path=temp_manager.new_file(suffix=".wav", prefix="vocals_"),
                 temp_manager=temp_manager,
-                device=devices.demucs,
+                device=demucs_device_runtime,
             )
 
         if config.hpf:
@@ -309,17 +349,17 @@ def run_pipeline(config):
             output_path=temp_manager.new_file(suffix=".wav", prefix="asr_"),
         )
 
-        if config.use_vad:
-            logger.info(f"[PIPELINE] VAD device: {devices.vad}")
+        if use_vad_runtime:
+            logger.info(f"[PIPELINE] VAD device: {vad_device_runtime}")
         logger.info(
             f"[PIPELINE] Splitting audio for ASR (target_chunk={config.chunk_duration}s)"
         )
         audio_chunks = split_audio_into_chunks(
             working_wav,
             chunk_duration=config.chunk_duration,
-            use_vad=config.use_vad,
+            use_vad=use_vad_runtime,
             temp_dir=temp_manager.new_dir(prefix="chunks_"),
-            vad_device=devices.vad,
+            vad_device=vad_device_runtime,
             allow_online=False,
             vad_threshold=config.vad_threshold,
             speech_pad_ms=config.speech_pad_ms,

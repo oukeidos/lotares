@@ -3,6 +3,7 @@ import os
 import shutil
 import subprocess
 import logging
+import importlib
 from .cli_args import build_parser, build_setup_parser, parse_run_config, parse_setup_config
 from .logging_config import configure_logging
 from .output_manager import collect_output_targets, validate_output_targets
@@ -80,24 +81,13 @@ def _ensure_runtime_binaries_ready(config):
     if not getattr(config, "separate_vocals", False):
         return
 
-    demucs_path = shutil.which("demucs")
-    if not demucs_path:
-        raise RuntimeError(
-            "--separate-vocals requires Demucs, but `demucs` was not found in PATH."
-        )
     try:
-        demucs_result = subprocess.run(
-            [demucs_path, "-h"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
+        importlib.import_module("demucs.separate")
     except Exception as e:
-        raise RuntimeError(f"`demucs -h` check failed: {e}") from e
-    if demucs_result.returncode != 0:
-        stderr = (demucs_result.stderr or "").strip()
-        extra = f" ({stderr})" if stderr else ""
-        raise RuntimeError(f"`demucs -h` failed{extra}.")
+        raise RuntimeError(
+            "--separate-vocals requires the Demucs Python package, "
+            f"but `import demucs.separate` failed: {e}"
+        ) from e
 
 
 def main(argv=None):
