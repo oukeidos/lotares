@@ -1,5 +1,12 @@
 # LoTaReS: Local Transcription and Re-Segmentation
 
+> [!IMPORTANT]
+> **This project is archived and no longer maintained.**
+>
+> Development continues in [Segmentwright](https://github.com/oukeidos/segmentwright), the successor to LoTaReS.
+> It supports 10 languages, local and cloud transcription, speaker diarization,
+> syntax-aware subtitle segmentation, and CPU or GPU inference.
+
 `lotares` is a local subtitle pipeline for:
 
 - transcription with Qwen3-ASR
